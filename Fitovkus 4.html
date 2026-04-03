@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>Фитовкус | Пекарня на Чкаловском | Полезная выпечка</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (совместим с мобильными) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background-color: #fefaf5;
+            color: #2c241a;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .logo, .hero-title {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.96);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #f0e4d4;
+            width: 100%;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #4a6a3b;
+            text-decoration: none;
+        }
+        .logo span {
+            color: #c27e4a;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2c241a;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #8b5a2b;
+        }
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #4a6a3b;
+            padding: 8px;
+        }
+        /* Hero */
+        .hero {
+            background: linear-gradient(105deg, #fff7ef 0%, #fae9da 100%);
+            padding: 50px 0 60px;
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            flex: 1;
+            min-width: 260px;
+        }
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #4a6a3b;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        .hero-title i {
+            color: #c27e4a;
+            font-style: normal;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #4f4236;
+            margin-bottom: 28px;
+            max-width: 500px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background-color: #4a6a3b;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-primary:hover {
+            background-color: #3a5530;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #4a6a3b;
+            color: #4a6a3b;
+            padding: 12px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-outline:hover {
+            background: #4a6a3b10;
+        }
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+            width: 100%;
+            height: auto;
+        }
+        /* About */
+        .about {
+            padding: 60px 0;
+            background: #ffffff;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #3c2b1f;
+            margin-bottom: 40px;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: #c27e4a;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+        .about-grid {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 1.2;
+        }
+        .about-text p {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 18px;
+            color: #4f4236;
+        }
+        .feature-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        .feature-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+        .feature-list i {
+            color: #c27e4a;
+            font-size: 1.2rem;
+            width: 28px;
+        }
+        .about-img {
+            flex: 0.8;
+            border-radius: 28px;
+            overflow: hidden;
+        }
+        .about-img img {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+        /* Menu */
+        .menu {
+            background: #fef5ec;
+            padding: 60px 0;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #f3e4d6;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 25px -10px rgba(0,0,0,0.1);
+        }
+        .card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-color: #f0e4d4;
+            width: 100%;
+        }
+        .card-content {
+            padding: 20px 18px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', Georgia, serif;
+            margin-bottom: 8px;
+            color: #3c2b1f;
+            line-height: 1.3;
+        }
+        .card-desc {
+            color: #6b5a4b;
+            margin: 10px 0;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            flex: 1;
+        }
+        .price {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #c27e4a;
+            margin-top: 10px;
+            letter-spacing: -0.3px;
+        }
+        .badge {
+            display: inline-block;
+            background: #4a6a3b20;
+            color: #4a6a3b;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        /* Benefits */
+        .benefits {
+            padding: 60px 0;
+            background: #ffffff;
+        }
+        .benefits-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            text-align: center;
+        }
+        .benefit-item {
+            flex: 1;
+            min-width: 180px;
+        }
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: #4a6a3b;
+            margin-bottom: 16px;
+        }
+        .benefit-item h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        /* Contact */
+        .contact {
+            background: #fefaf5;
+            padding: 60px 0;
+        }
+        .contact-wrapper {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            background: white;
+            border-radius: 40px;
+            padding: 32px 28px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.04);
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        .contact-details {
+            margin: 24px 0;
+        }
+        .contact-details p {
+            margin: 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            flex-wrap: wrap;
+        }
+        .contact-details i {
+            width: 28px;
+            color: #c27e4a;
+            font-size: 1.2rem;
+        }
+        .social-links a {
+            display: inline-flex;
+            background: #f0e4d4;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: #4a6a3b;
+            font-size: 1.2rem;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .social-links a:hover {
+            background: #4a6a3b;
+            color: white;
+        }
+        .contact-form {
+            flex: 1;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e2d4c8;
+            border-radius: 32px;
+            font-family: inherit;
+            background: #fefcf9;
+            font-size: 1rem;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #c27e4a;
+            box-shadow: 0 0 0 2px #c27e4a30;
+        }
+        button[type="submit"] {
+            background: #4a6a3b;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        button[type="submit"]:hover {
+            background: #3a5530;
+        }
+        .form-message {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: #4a6a3b;
+            text-align: center;
+        }
+        .no-delivery-note {
+            background: #f0e4d4;
+            border-radius: 24px;
+            padding: 12px 20px;
+            text-align: center;
+            margin-top: 36px;
+            font-size: 0.9rem;
+            color: #4a3b2c;
+        }
+        .no-delivery-note i {
+            margin-right: 8px;
+            color: #c27e4a;
+        }
+        footer {
+            background: #2c241a;
+            color: #d9cdbc;
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 0.85rem;
+        }
+        /* iPhone / мобильная адаптация */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            .navbar {
+                flex-wrap: wrap;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                gap: 14px;
+                padding: 18px 0 12px;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+            .hero-desc {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .contact-wrapper {
+                padding: 24px 20px;
+            }
+            .card-title {
+                font-size: 1.2rem;
+            }
+            .price {
+                font-size: 1.3rem;
+            }
+            .btn-primary, .btn-outline {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-grid {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .btn-group {
+                justify-content: center;
+            }
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .about-grid {
+                flex-direction: column;
+            }
+            .feature-list li {
+                justify-content: flex-start;
+            }
+        }
+        /* Исправления для iOS: убираем размытие и странные отступы */
+        input, textarea, button {
+            border-radius: 30px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">ФИТОВ<span>КУС</span></div>
+            <button class="mobile-menu-btn" id="menuToggle" aria-label="Меню"><i class="fas fa-bread-slice"></i></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#menu">Меню</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+<main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1 class="hero-title">Пекарня <i>Фитовкус</i><br>На Чкаловском</h1>
+                <p class="hero-desc">Полезная выпечка без сахара, с любовью и заботой. Уютная атмосфера, натуральные ингредиенты и десерты, которые дарят энергию.</p>
+                <div class="btn-group">
+                    <a href="#menu" class="btn-primary">Смотреть меню</a>
+                    <a href="#contact" class="btn-outline">Забронировать столик</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://placehold.co/600x500/fae9da/4a6a3b?text=Фитовкус+на+Чкаловском" alt="Пекарня Фитовкус">
+            </div>
+        </div>
+    </section>
+
+    <!-- О нас -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">О нашей пекарне</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>«Фитовкус» на Чкаловском проспекте — это пространство, где вкусное становится полезным. Мы печём десерты и выпечку без белого сахара, используя натуральные подсластители, цельнозерновую муку, свежие ягоды, орехи и кедровое молоко.</p>
+                    <p>Каждое утро мы замешиваем тесто вручную, экспериментируем с текстурами и создаём десерты, которые дарят радость без вреда для фигуры. В нашем меню более 20 авторских позиций.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-leaf"></i> 100% натуральные ингредиенты</li>
+                        <li><i class="fas fa-apple-alt"></i> Без сахара и искусственных добавок</li>
+                        <li><i class="fas fa-heartbeat"></i> Энергия и польза в каждой порции</li>
+                        <li><i class="fas fa-store"></i> Уютная пекарня на Чкаловском</li>
+                    </ul>
+                </div>
+                <div class="about-img">
+                    <img src="https://placehold.co/500x500/f3e4d6/4a6a3b?text=Интерьер+пекарни" alt="Интерьер пекарни Фитовкус">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Меню с фотографиями -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">Наше расширенное меню</h2>
+            <div class="menu-grid" id="menuGrid"></div>
+            <div class="no-delivery-note">
+                <i class="fas fa-store"></i> Работаем только как пекарня — без доставки. Приходитесь к нам на Чкаловский проспект, чтобы насладиться свежей выпечкой и уютной атмосферой!
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="benefits">
+        <div class="container">
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-dumbbell"></i></div>
+                    <h4>ЗОЖ-рецепты</h4>
+                    <p>Сбалансированный состав без "пустых" калорий</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-mug-hot"></i></div>
+                    <h4>Уютная пекарня</h4>
+                    <p>Приходите на чашечку травяного чая</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-heart"></i></div>
+                    <h4>Сделано с душой</h4>
+                    <p>Авторские рецепты наших пекарей</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Ждём вас в гости</h3>
+                    <p>Наша пекарня находится на Чкаловском проспекте. Приходите попробовать полезные десерты.</p>
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i> Санкт-Петербург, Чкаловский проспект, 52</p>
+                        <p><i class="fas fa-phone-alt"></i> +7 (812) 456-78-90</p>
+                        <p><i class="fas fa-envelope"></i> chkalov@fitovkus.ru</p>
+                        <p><i class="far fa-clock"></i> Ежедневно 09:00 – 21:00</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#" aria-label="VK"><i class="fab fa-vk"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="callbackForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" placeholder="Телефон для связи" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="3" id="message" placeholder="Что бы вы хотели попробовать? Или забронируйте столик" required></textarea>
+                        </div>
+                        <button type="submit">Отправить заявку <i class="fas fa-arrow-right"></i></button>
+                        <div id="formStatus" class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<footer>
+    <div class="container">
+        <p>© 2025 Пекарня Фитовкус | Чкаловский проспект, 52 | Выпечка с пользой. Доставки нет — только тёплые встречи в пекарне.</p>
+    </div>
+</footer>
+
+<script>
+    (function() {
+        // Мобильное меню
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('show');
+            });
+        }
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('show');
+            });
+        });
+
+        // Меню (20+ позиций с цветовыми фото-заглушками, но можно заменить на реальные)
+        const menuItems = [
+            { title: "Апельсины, бананы с какао, мёдом, грецкими орехами", desc: "Свежие фрукты с какао и мёдом, посыпанные грецкими орехами.", price: "250 ₽", imgBg: "https://placehold.co/600x400/f0a07c/c27e4a?text=Фруктовый+микс" },
+            { title: "Малиновый мусс с ягодами и кедровым молоком", desc: "Нежнейший мусс из малины, цельные ягоды и ароматное кедровое молоко.", price: "250 ₽", imgBg: "https://placehold.co/600x400/e8a0a0/8b3a3a?text=Малиновый+мусс" },
+            { title: "Смузи с йогуртом и свежевыжатым соком", desc: "Освежающий смузи на основе натурального йогурта и фреша.", price: "200 ₽", imgBg: "https://placehold.co/600x400/a3c4a0/4a6a3b?text=Смузи+йогурт" },
+            { title: "Морковные фитнес-вафли", desc: "Хрустящие вафли из моркови с овсяной мукой.", price: "250 ₽", imgBg: "https://placehold.co/600x400/e8b86b/8b5a2b?text=Морковные+вафли" },
+            { title: "Энергоконфеты 100 г", desc: "Натуральные конфеты из сухофруктов и орехов.", price: "150 ₽", imgBg: "https://placehold.co/600x400/bc9a6c/5d3a1a?text=Энергоконфеты" },
+            { title: "Протеиновый брауни", desc: "Плотный шоколадный брауни с высоким содержанием белка.", price: "300 ₽", imgBg: "https://placehold.co/600x400/7c4a2e/c48a5c?text=Брауни+протеин" },
+            { title: "Тыквенный маффин", desc: "Влажный маффин из тыквы с пряностями.", price: "250 ₽", imgBg: "https://placehold.co/600x400/db8a3a/b65c14?text=Тыквенный+маффин" },
+            { title: "Заварные трубочки", desc: "Лёгкие заварные трубочки с растительным кремом.", price: "200 ₽", imgBg: "https://placehold.co/600x400/e6c394/aa7c4a?text=Заварные+трубочки" },
+            { title: "Шоколадный бисквит в глазури без сахара", desc: "Нежный бисквит с шоколадной глазурью.", price: "300 ₽", imgBg: "https://placehold.co/600x400/5a3a2a/9a6a4a?text=Бисквит" },
+            { title: "Мусс белый шоколад, роза, личи", desc: "Изысканный мусс с ароматом розы и личи.", price: "200 ₽", imgBg: "https://placehold.co/600x400/f5d0d0/c27e4a?text=Мусс+роза" },
+            { title: "Кокосово-манговый чизкейк", desc: "Чизкейк на кешью с манго и кокосом.", price: "290 ₽", imgBg: "https://placehold.co/600x400/f5d98c/cca300?text=Чизкейк+манго" },
+            { title: "Лимонные тарталетки с безе", desc: "Миндальные тарталетки с лимонным курдом.", price: "230 ₽", imgBg: "https://placehold.co/600x400/f9e4a0/c2a44a?text=Тарталетки+лимон" },
+            { title: "Протеиновый кекс с черникой", desc: "Кекс на протеине с черникой, 20 г белка.", price: "270 ₽", imgBg: "https://placehold.co/600x400/7c6d8c/a57c5c?text=Черничный+кекс" },
+            { title: "Фито-хлеб с семенами чиа", desc: "Цельнозерновой хлеб без дрожжей с чиа.", price: "190 ₽", imgBg: "https://placehold.co/600x400/b89a6e/7a583a?text=Хлеб+чиа" },
+            { title: "Клубничный тарт на миндальной основе", desc: "Хрустящая основа, крем и свежая клубника.", price: "310 ₽", imgBg: "https://placehold.co/600x400/e8a0a0/c24848?text=Клубничный+тарт" },
+            { title: "Карамельный фисташковый макарун", desc: "Миндальное печенье с фисташковым кремом.", price: "180 ₽", imgBg: "https://placehold.co/600x400/c0d97a/8aa02c?text=Макарун" },
+            { title: "Лава-кейк с малиной", desc: "Тёплый кейс с жидкой малиновой сердцевиной.", price: "290 ₽", imgBg: "https://placehold.co/600x400/a54828/e07030?text=Лава+кейк" },
+            { title: "Панна-котта на кокосовом молоке", desc: "Нежная панна-котта с ванилью и ягодами.", price: "240 ₽", imgBg: "https://placehold.co/600x400/f0e6d2/d4b48c?text=Панна+котта" },
+            { title: "Банановые панкейки с йогуртом", desc: "Панкейки из банана и овсяной муки.", price: "270 ₽", imgBg: "https://placehold.co/600x400/dbb25c/a57a2a?text=Панкейки" },
+            { title: "Чизкейк 'Нью-Йорк' без сахара", desc: "Классический сливочный чизкейк.", price: "320 ₽", imgBg: "https://placehold.co/600x400/f2cf99/d6953a?text=Чизкейк+NY" }
+        ];
+
+        const menuContainer = document.getElementById('menuGrid');
+        if (menuContainer) {
+            menuItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-img" style="background-image: url('${item.imgBg}'); background-size: cover; background-position: center;"></div>
+                    <div class="card-content">
+                        <div class="badge"><i class="fas fa-seedling"></i> Без сахара</div>
+                        <h3 class="card-title">${item.title}</h3>
+                        <p class="card-desc">${item.desc}</p>
+                        <div class="price">${item.price}</div>
+                    </div>
+                `;
+                menuContainer.appendChild(card);
+            });
+        }
+
+        // Форма
+        const form = document.getElementById('callbackForm');
+        const statusDiv = document.getElementById('formStatus');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const message = document.getElementById('message').value.trim();
+                if (!name || !phone || !message) {
+                    statusDiv.innerHTML = '❌ Пожалуйста, заполните все поля';
+                    statusDiv.style.color = '#c27e4a';
+                    return;
+                }
+                statusDiv.innerHTML = '⏳ Отправляем...';
+                statusDiv.style.color = '#4a6a3b';
+                setTimeout(() => {
+                    statusDiv.innerHTML = `✅ Спасибо, ${name}! Ждём вас в пекарне на Чкаловском.`;
+                    statusDiv.style.color = '#2e7d32';
+                    form.reset();
+                    setTimeout(() => { if (statusDiv) statusDiv.innerHTML = ''; }, 5000);
+                }, 800);
+            });
+        }
+
+        // Плавная навигация
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || href === "") return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    })();
+</script>
+</body>
+</html>
